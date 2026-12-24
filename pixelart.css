@@ -1,0 +1,229 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #432b3b;
+  background: #fff8f7;
+
+  --paper: #fff8f7;
+  --card: #fffdfa;
+  --ink: #432b3b;
+  --muted: #694d5c;
+  --line: #dfbdcb;
+  --mauve: #783e5c;
+  --rose: #f7e6ec;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(#dec4cf .8px, transparent 1px) 0 0 / 16px 16px,
+    var(--paper);
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 36px 22px;
+}
+
+header {
+  margin-bottom: 18px;
+  padding: 20px 26px;
+  background: var(--rose);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+h1 {
+  margin: 0;
+  color: #713951;
+  font: italic 500 clamp(2.6rem, 7vw, 5rem)/1.05 Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+header p { margin: 7px 0 0; }
+header p, small, #status { color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+aside, .workspace {
+  min-width: 0;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 3px 5px 0 #eed6e0;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+fieldset:last-child { margin-bottom: 0; }
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+
+small { display: block; }
+input, select, button { font: inherit; }
+
+select, input[type="number"] {
+  width: 100%;
+  padding: 9px;
+  color: var(--ink);
+  background: #fff9fb;
+  border: 1px solid #b892a4;
+  border-radius: 7px;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: var(--mauve);
+}
+
+button, .upload {
+  display: inline-block;
+  padding: 10px 13px;
+  color: #502c40;
+  background: #f7e7ed;
+  border: 1px solid #cb9db2;
+  border-radius: 8px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.primary, .upload {
+  color: white;
+  background: var(--mauve);
+  border-color: var(--mauve);
+}
+
+button:enabled:hover, .upload:hover { filter: brightness(.94); }
+button:disabled { opacity: .5; cursor: default; }
+
+:focus-visible, .file:focus-visible + .upload {
+  outline: 2px solid #763657;
+  outline-offset: 4px;
+}
+
+.file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bar select { width: auto; max-width: 100%; }
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 23px;
+}
+
+/* Die beiden Bilder wirken wie eingeklebte Fotos. */
+.pane {
+  position: relative;
+  min-width: 0;
+  padding: 12px 8px 8px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 1px 3px 0 #f2e0e6;
+}
+
+.pane::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 13px;
+  transform: rotate(-5deg);
+  background: repeating-linear-gradient(
+    90deg, #e8b9cdd9 0 5px, #f5d5e3d9 5px 9px
+  );
+}
+
+.pane h2 {
+  margin: 0 0 8px;
+  color: #713951;
+  font: italic 1.3rem Georgia, serif;
+}
+
+.frame {
+  position: relative;
+  min-height: 176px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    repeating-conic-gradient(#f9f0f3 0 25%, #fffbfc 0 50%)
+    0 0 / 18px 18px;
+}
+
+.frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#after { image-rendering: pixelated; }
+
+#status {
+  min-height: 1.4em;
+  margin: 15px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.swatches span {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #b892a4;
+  border-radius: 3px;
+}
+
+@media (max-width: 750px) {
+  main { padding: 24px 12px; }
+  .layout { grid-template-columns: 1fr; gap: 12px; }
+  aside, .workspace { padding: 14px; }
+  .frame { min-height: 100px; }
+}
+
+@media (max-width: 520px) {
+  main { padding: 12px 8px; }
+  .images { gap: 7px; }
+  .pane { padding-inline: 4px; }
+  .workspace { padding: 10px; }
+}
