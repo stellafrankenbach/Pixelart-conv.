@@ -1,4 +1,4 @@
-# Pixelart-conv.
+# Pixelart
 Photo to Pixelart converter:
 Ein kleines Python-Programm, das aus normalen Fotos Bilder im Retro-Spiel-Look macht.
 Du kannst die Pixelgrösse und die Farben selbst bestimmen oder eine klassische Retro-Palette verwenden.
