@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stellas Pixelatelier</title>
+  <link rel="stylesheet" href="Pixelart.css">
+  <script src="Pixelart.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Stellas Pixelatelier</h1>
+      <p>Mach aus deinen Fotos Pixelkunst. Die Bilder bleiben auf deinem Gerät.</p>
+    </header>
+
+    <div class="layout">
+      <aside aria-label="Einstellungen">
+        <fieldset>
+          <input id="files" class="file" type="file" accept="image/*,.bmp" multiple>
+          <label class="upload" for="files">Fotos auswählen</label>
+          <small>JPG, PNG, BMP, WebP oder GIF</small>
+        </fieldset>
+
+        <fieldset>
+          <label for="size">Pixelgrösse</label>
+          <input id="size" type="number" min="1" max="10000" value="10">
+          <input id="slider" type="range" min="1" max="100" value="10"
+                 aria-label="Pixelgrösse einstellen">
+        </fieldset>
+
+        <fieldset>
+          <label for="palette">Farbmodus</label>
+          <select id="palette">
+            <option value="">Originalfarben</option>
+            <option value="rose">Stellas Rosé</option>
+            <option value="custom">Farben begrenzen</option>
+            <option value="gameboy">Game Boy</option>
+            <option value="cga">CGA</option>
+            <option value="grayscale">Graustufen</option>
+            <option value="sepia">Sepia</option>
+            <option value="pico8">PICO-8</option>
+          </select>
+          <div id="swatches" class="swatches" aria-hidden="true" hidden></div>
+        </fieldset>
+
+        <fieldset id="color-settings" hidden>
+          <label for="colors">Anzahl der Farben</label>
+          <input id="colors" type="number" min="2" max="256" value="16">
+        </fieldset>
+      </aside>
+
+      <section class="workspace" aria-label="Vorschau und Export">
+        <div class="bar">
+          <select id="photos" aria-label="Foto auswählen" hidden></select>
+          <button id="demo" type="button">Abendlandschaft</button>
+          <button id="portrait" type="button">Stellas Foto</button>
+          <button id="save" class="primary" type="button" disabled>Pixelbild als PNG</button>
+          <button id="compare" type="button" disabled>Vergleich als PNG</button>
+        </div>
+
+        <div class="images">
+          <div class="pane">
+            <h2>Original</h2>
+            <div class="frame">
+              <canvas id="before" aria-label="Originalbild" hidden></canvas>
+            </div>
+          </div>
+
+          <div class="pane">
+            <h2>Pixelbild</h2>
+            <div class="frame">
+              <canvas id="after" aria-label="Verpixeltes Bild" hidden></canvas>
+            </div>
+          </div>
+        </div>
+
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
